@@ -149,7 +149,7 @@ export const textes = {
       reinitialiser: 'Réinitialiser la progression',
       xp: 'XP',
       finEtiquette: 'Board complété',
-      finTitre: 'Exploration terminée à 10000a0%',
+      finTitre: 'Exploration terminée à 100 %',
       finTexte:
         "Vous avez parcouru tout le board : profil, compétences, IA, roadmap et releases. La prochaine étape se joue à deux : parlons de votre alternance.",
       finTicket: 'Ouvrir un ticket',
