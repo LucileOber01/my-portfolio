@@ -4,7 +4,7 @@ import { useJeu, usePreferences } from '../contexte/contextes'
 import JaugeXp from './jeu/JaugeXp'
 
 function lienClasses({ isActive }) {
-  return 'rounded-full px-4 py-2.5 font-mono text-xs uppercase tracking-widest ' + (isActive ? 'bg-ink text-cream' : 'text-ink hover:bg-sage')
+  return 'whitespace-nowrap rounded-full px-4 py-2.5 font-mono text-xs uppercase tracking-widest ' + (isActive ? 'bg-ink text-cream' : 'text-ink hover:bg-sage')
 }
 
 function lienMobileClasses({ isActive }) {
@@ -80,10 +80,10 @@ function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-2 md:px-6 md:py-3">
         <Link to="/" onClick={fermerMenu} className="flex items-baseline gap-3">
           <span className="whitespace-nowrap font-display text-3xl tracking-wide">LUCILE OBER</span>
-          <span className="hidden font-mono text-xs uppercase tracking-widest 2xl:inline">{t('nav.board')}</span>
+          
         </Link>
 
-        <nav aria-label={t('nav.principale')} className="hidden md:block">
+        <nav aria-label={t('nav.principale')} className="hidden lg:block">
           <ul className="flex items-center gap-1">
             <li><NavLink to="/" end className={lienClasses}>{t('nav.accueil')}</NavLink></li>
             <li><NavLink to="/projets" className={lienClasses}>{t('nav.projets')}</NavLink></li>
@@ -91,8 +91,8 @@ function Navbar() {
           </ul>
         </nav>
 
-        <div className="hidden items-center gap-2 md:flex">
-          <p className="hidden items-center gap-2 rounded-full border border-ink px-4 py-2.5 font-mono text-xs uppercase tracking-widest 2xl:flex">
+        <div className="hidden items-center gap-2 lg:flex">
+          <p className="hidden shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-ink px-4 py-2.5 font-mono text-xs uppercase tracking-widest 2xl:flex">
             <span aria-hidden="true" className="size-2 rounded-full bg-success"></span>
             {t('nav.ouverte')}
           </p>
@@ -100,7 +100,7 @@ function Navbar() {
           <Reglages />
         </div>
 
-        <div className="flex items-center gap-2 md:hidden">
+        <div className="flex items-center gap-2 lg:hidden">
           <JaugeXp className="px-3" />
           <button
             type="button"
@@ -118,7 +118,7 @@ function Navbar() {
       </div>
 
       {menuOuvert && (
-        <div id="menu-mobile" className="border-t border-ink px-4 pt-4 pb-6 md:hidden">
+        <div id="menu-mobile" className="border-t border-ink px-4 pt-4 pb-6 lg:hidden">
           <nav aria-label={t('nav.mobile')}>
             <ul className="flex flex-col gap-2">
               <li><NavLink to="/" end onClick={fermerMenu} className={lienMobileClasses}>{t('nav.accueil')}</NavLink></li>

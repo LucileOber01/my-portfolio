@@ -1,13 +1,13 @@
 export const savoirFaire = [
   { code: 'SF-01', label: { fr: 'Gestion de backlog produit', en: 'Product backlog management' }, source: 'Lapsus' },
   { code: 'SF-02', label: { fr: 'Priorisation des besoins', en: 'Needs prioritisation' }, source: 'Lapsus' },
-  { code: 'SF-03', label: { fr: 'Analyse du besoin utilisateur', en: 'User needs analysis' }, source: { fr: 'Cabinet · Discord', en: 'Practice · Discord' } },
+  { code: 'SF-03', label: { fr: 'Analyse du besoin utilisateur', en: 'User needs analysis' }, source: { fr: 'Cabinet · Discord', en: 'Clinic · Discord' } },
   { code: 'SF-04', label: { fr: "Animation de réunions et d'événements", en: 'Running meetings and events' }, source: 'Lapsus · Discord' },
   { code: 'SF-05', label: { fr: 'Pilotage des recettes et tests', en: 'Leading acceptance testing' }, source: 'Lapsus · Discord' },
   { code: 'SF-06', label: { fr: "Coordination d'équipes", en: 'Team coordination' }, source: 'Lapsus · Discord' },
   { code: 'SF-07', label: { fr: 'Maquettage sur Figma', en: 'Figma mock-ups' }, source: { fr: 'Graphisme', en: 'Graphic design' } },
-  { code: 'SF-08', label: { fr: 'Formation et intégration', en: 'Training and onboarding' }, source: { fr: 'Lapsus · Cabinet', en: 'Lapsus · Practice' } },
-  { code: 'SF-09', label: { fr: 'Gestion des priorités', en: 'Managing priorities' }, source: { fr: 'Cabinet', en: 'Practice' } },
+  { code: 'SF-08', label: { fr: 'Formation et intégration', en: 'Training and onboarding' }, source: { fr: 'Lapsus · Cabinet', en: 'Lapsus · Clinic' } },
+  { code: 'SF-09', label: { fr: 'Gestion des priorités', en: 'Managing priorities' }, source: { fr: 'Cabinet', en: 'Clinic' } },
 ]
 
 export const savoirs = [
