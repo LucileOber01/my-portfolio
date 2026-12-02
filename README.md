@@ -9,13 +9,18 @@ Le site est pensé comme un **Product Board** : les sections sont des user stori
 ## Fonctionnalités
 
 - **2 pages** : Accueil et Projets, avec une navigation commune (menu burger sur mobile)
+- **Couche de jeu** : jauge d'exploration, 15 succès (quête principale, quêtes bonus, succès secrets), notifications, panneau des succès et écran de fin de quête. Progression gardée dans le navigateur.
+- **Bilingue FR / EN** : bouton de langue, ou lien direct `?lang=en`
+- **Mode sombre** : automatique selon le système, avec un bouton de bascule
+- **Section IA** : IA agentique, FinOps appliqué à l'IA, IA au quotidien
 - **Backlog de compétences** : savoir-faire et savoirs, chacun relié à son origine
 - **Roadmap** du parcours professionnel
 - **Carrousel des releases** : contexte, objectif, rôle, résultat, technos et compétences de chaque projet
 - **Formulaire de contact** fonctionnel, avec états d'envoi, d'erreur et de confirmation
 - **CV téléchargeable** en PDF
 - **Formes animées au scroll**, désactivées si l'utilisateur a choisi de réduire les animations
-- Site **responsive** (mobile, tablette, ordinateur) et **accessible** (navigation au clavier, textes alternatifs, contrastes)
+- Site **responsive** (mobile, tablette, ordinateur) et **accessible** (navigation au clavier, lien d'évitement, textes alternatifs, contrastes)
+- **SEO et partage** : aperçu LinkedIn (Open Graph), données structurées, sitemap. Lighthouse : 98 performance, 100 accessibilité, 100 bonnes pratiques, 100 SEO
 
 ## Stack technique
 
@@ -52,14 +57,21 @@ Le site est alors disponible sur `http://localhost:5173/my-portfolio/`.
 src/
 ├─ assets/       Images (photo)
 ├─ components/   Éléments réutilisables (Navbar, Footer, cartes…)
-├─ data/         Contenus du site (compétences, roadmap, releases)
+│  └─ jeu/       Jauge XP, notifications, panneau des succès, fin de quête
+├─ contexte/     Langue, thème et moteur de jeu (états partagés)
+├─ i18n/         Textes de l'interface en français et en anglais
+├─ data/         Contenus du site (compétences, IA, roadmap, releases, succès)
 ├─ pages/        Les pages (Accueil, Projets)
 ├─ App.jsx       Routes et structure commune
 └─ index.css     Couleurs, polices et import de Tailwind
-public/          Fichiers copiés tels quels (CV, favicon)
+public/          Fichiers copiés tels quels (CV, favicon, police préchargée, image de partage)
 ```
 
 Les contenus sont séparés de l'affichage : pour ajouter une compétence ou un projet, il suffit d'ajouter une entrée dans `src/data/`.
+
+## Easter eggs
+
+Trois succès secrets sont cachés dans le site. Indice : les joueurs, les curieux et les développeurs ont chacun le leur.
 
 ## Crédits
 

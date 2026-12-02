@@ -7,9 +7,67 @@
     <title>Lucile Ober · Product Owner · Développeuse</title>
     <meta
       name="description"
-      content="Portfolio de Lucile Ober, Product Owner et développeuse en recherche d'alternance dès janvier 2027. Cadrer le besoin, concevoir et coder l'outil : découvrez mes projets et mes compétences."    />
+      content="Portfolio de Lucile Ober, Product Owner et développeuse en recherche d'alternance dès janvier 2027. Cadrer le besoin, concevoir et coder l'outil : découvrez mes projets et mes compétences."
+    />
+    <link rel="preload" href="/fonts/league-gothic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="canonical" href="https://lucileober01.github.io/my-portfolio/" />
+    <meta name="theme-color" content="#F5F5EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161D1B" media="(prefers-color-scheme: dark)" />
+
+    <!-- Aperçu lors d'un partage (LinkedIn, messageries…) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Lucile Ober · Portfolio" />
+    <meta property="og:title" content="Lucile Ober · Product Owner · Développeuse" />
+    <meta
+      property="og:description"
+      content="Product Owner et développeuse en recherche d'alternance dès janvier 2027 (MBA IA & transformation des organisations, Epitech Lyon)."
+    />
+    <meta property="og:url" content="https://lucileober01.github.io/my-portfolio/" />
+    <meta property="og:image" content="https://lucileober01.github.io/my-portfolio/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Lucile Ober, Product Owner et développeuse : portfolio" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:locale:alternate" content="en_GB" />
+    <link rel="alternate" hreflang="fr" href="https://lucileober01.github.io/my-portfolio/" />
+    <link rel="alternate" hreflang="en" href="https://lucileober01.github.io/my-portfolio/?lang=en" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Lucile Ober",
+        "jobTitle": "Product Owner · Développeuse",
+        "url": "https://lucileober01.github.io/my-portfolio/",
+        "email": "mailto:lucile.ober@pm.me",
+        "sameAs": [
+          "https://github.com/LucileOber01",
+          "https://www.linkedin.com/in/lucile-ober-508067445"
+        ],
+        "alumniOf": { "@type": "EducationalOrganization", "name": "Epitech Lyon" },
+        "knowsLanguage": ["fr", "en"]
+      }
+    </script>
+
+    <!-- Applique le thème et la langue avant l'affichage, pour éviter un flash. -->
+    <script>
+      try {
+        var theme = JSON.parse(localStorage.getItem('portfolio-theme'))
+        var langue = new URLSearchParams(location.search).get('lang') || JSON.parse(localStorage.getItem('portfolio-langue'))
+        document.documentElement.dataset.theme =
+          theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+        if (langue) document.documentElement.lang = langue
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
   </head>
   <body>
+    <noscript>
+      Ce portfolio a besoin de JavaScript. Contact : lucile.ober@pm.me ·
+      <a href="https://github.com/LucileOber01">github.com/LucileOber01</a>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

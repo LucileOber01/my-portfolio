@@ -1,14 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
+import { useJeu } from '../contexte/contextes'
 
-function Apparition({ children }) {
+/* Fait apparaître une section au scroll et, si demandé, débloque le succès associé. */
+function Apparition({ children, succes }) {
   const ref = useRef(null)
   const [visible, setVisible] = useState(false)
+  const { debloquer } = useJeu()
 
   useEffect(() => {
     const observateur = new IntersectionObserver(
       ([entree]) => {
         if (entree.isIntersecting) {
           setVisible(true)
+          if (succes) debloquer(succes)
           observateur.disconnect()
         }
       },
@@ -16,7 +20,7 @@ function Apparition({ children }) {
     )
     observateur.observe(ref.current)
     return () => observateur.disconnect()
-  }, [])
+  }, [succes, debloquer])
 
   return (
     <div

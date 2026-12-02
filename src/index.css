@@ -1,10 +1,22 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* League Gothic servie localement et préchargée (index.html) : évite le saut du gros titre. */
+@font-face {
+  font-family: "League Gothic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/league-gothic-latin.woff2") format("woff2");
+}
+
 @theme {
   --color-cream: #F5F5EF;
   --color-peach: #F7E5D6;
   --color-sage: #E1EADA;
   --color-ink: #303F3C;
+  --color-card: #FFFFFF;
   --color-muted: #8E9795;
   --color-success: #4E7A5A;
   --color-progress: #C98A4B;
@@ -15,6 +27,20 @@
   --font-mono: "IBM Plex Mono", monospace;
 
   --radius-card: 24px;
+}
+
+/* Thème sombre : on redéfinit les mêmes jetons, toutes les classes Tailwind suivent. */
+:root[data-theme="dark"] {
+  --color-cream: #161D1B;
+  --color-peach: #3B2F26;
+  --color-sage: #25332B;
+  --color-ink: #E6ECE5;
+  --color-card: #202A27;
+  --color-muted: #7D8784;
+  --color-success: #82B892;
+  --color-progress: #E2AA70;
+  --color-error: #EE9580;
+  color-scheme: dark;
 }
 
 body {
@@ -31,4 +57,36 @@ body::before {
   pointer-events: none;
   opacity: 0.25;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] body::before {
+  opacity: 0.06;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+dialog::backdrop {
+  background: rgb(22 29 27 / 0.55);
+}
+
+/* Animations de la couche de jeu, coupées si l'utilisateur réduit les animations. */
+@keyframes toast-entree {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes secousse {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-6deg); }
+  75% { transform: rotate(6deg); }
+}
+
+.anim-toast { animation: toast-entree 300ms ease-out; }
+.anim-secousse { animation: secousse 300ms ease-in-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-toast, .anim-secousse { animation: none; }
 }
